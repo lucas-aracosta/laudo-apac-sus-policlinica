@@ -191,9 +191,9 @@
                 <h1 class="font-bold text-sm sm:text-base">Laudo de Solicitação APAC (SUS)</h1>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="preencherExemplo()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm px-3 py-1.5 rounded font-semibold transition flex items-center gap-1 shadow">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    Preencher Exemplo
+                <button onclick="preencherEstabelecimento()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm px-3 py-1.5 rounded font-semibold transition flex items-center gap-1 shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    Preencher Identificação Estabelecimento/CNES
                 </button>
                 <button onclick="limparFormulario()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm px-3 py-1.5 rounded font-semibold transition flex items-center gap-1 shadow">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -549,7 +549,7 @@
         </div>
     </div>
 
-    <!-- Script com interatividade, conversão em maiúsculas e dados de exemplo -->
+    <!-- Script com interatividade, conversão em maiúsculas e preenchimento automático de estabelecimento -->
     <script>
         // Transforma digitados em maiúsculas automaticamente para manter o padrão SUS
         document.addEventListener('input', function (e) {
@@ -558,48 +558,19 @@
             }
         });
 
-        // Preenche o formulário com dados de demonstração
-        function preencherExemplo() {
-            document.getElementById('campo1').value = "HOSPITAL DAS CLINICAS DE SAO PAULO";
-            document.getElementById('campo2').value = "2077891";
-            
-            document.getElementById('campo3').value = "MARIA DAS DORES SILVA";
-            document.getElementById('campo4').value = "987654";
-            document.getElementById('campo5').value = "701234567890123";
-            document.getElementById('campo6').value = "15/08/1975";
-            document.querySelectorAll('input[name="sexo"]')[1].checked = true; // Fem
-            document.getElementById('campo8').value = "PARDA";
-            document.getElementById('campo9').value = "JOANA DAS DORES SILVA";
-            document.getElementById('campo10').value = "(11) 98765-4321";
-            document.getElementById('campo11').value = "CARLOS SILVA";
-            document.getElementById('campo12').value = "(11) 98765-4321";
-            document.getElementById('campo13').value = "AVENIDA PAULISTA, 1500, APT 42 - BELA VISTA";
-            document.getElementById('campo14').value = "SAO PAULO";
-            document.getElementById('campo15').value = "3550308";
-            document.getElementById('campo16').value = "SP";
-            document.getElementById('campo17').value = "01310-200";
+        // Preenche apenas a Identificação do Estabelecimento de Saúde Solicitante e CNES
+        function preencherEstabelecimento() {
+            document.getElementById('campo1').value = "POLICLINICA FACAPE";
+            document.getElementById('campo2').value = "4894480";
+        }
 
-            // Procedimento Principal
-            document.getElementById('campo18').value = "0304010382";
-            document.getElementById('campo19').value = "QUIMIOTERAPIA DE PALIAÇÃO - ADULTO";
-            document.getElementById('campo20').value = "1";
-
-            // Procedimentos Secundários
-            document.getElementById('campo21').value = "0301010072";
-            document.getElementById('campo22').value = "CONSULTA MEDICA EM ATENCAO ESPECIALIZADA";
-            document.getElementById('campo23').value = "1";
-
-            // Justificativa
-            document.getElementById('campo36').value = "NEOPLASIA MALIGNA DA MAMA COM METASTASE HEPATICA";
-            document.getElementById('campo37').value = "C50.9";
-            document.getElementById('campo38').value = "C78.7";
-            document.getElementById('campo39').value = "";
-            document.getElementById('campo40').value = "Paciente em acompanhamento oncologico. Solicitado novo ciclo de tratamento quimioterapico conforme protocolo assistencial de radioterapia e quimioterapia vigente.";
-
-            // Solicitação
-            document.getElementById('campo41').value = "DR. ROBERTO ALMEIDA SANTOS";
-            document.getElementById('campo42').value = "23/10/2026";
-            document.getElementById('campo45').value = "123.456.789-00";
-
-            // Autorização
-            document.getElementById('campo46').value = "DRA.
+        // Limpa todos os campos
+        function limparFormulario() {
+            const inputs = document.querySelectorAll('input[type="text"], textarea');
+            inputs.forEach(input => input.value = '');
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.checked = false);
+        }
+    </script>
+</body>
+</html>
